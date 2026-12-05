@@ -1,0 +1,4 @@
+slug: mdkit
+type: github
+remote: mp-lb/mdkit
+setupCommand: zap task worktree-setup
