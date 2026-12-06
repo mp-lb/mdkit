@@ -1,4 +1,6 @@
 slug: mdkit
 type: github
 remote: mp-lb/mdkit
+emoji: 📝
+description: Build .md experiences with ease.
 setupCommand: zap task worktree-setup
