@@ -10,7 +10,7 @@ Read [PRODUCT.md](PRODUCT.md) if you need to understand the product.
 - **`server`** - Node.js-only infrastructure: tRPC instance (`t`), logger, context types. Only import from backend.
 - **`trpc`** - The tRPC router and procedures. Exports `createTrpcRouter` and `AppRouter` type.
 
-Read the shared architecture philosophy with `fm read modular-monolith.md --store mp-lb/dev`.
+Read the shared architecture philosophy in the `fssstack-code-style` skill (modular monolith).
 
 ### Project mode
 
@@ -30,17 +30,13 @@ See [Zapper usage](docs/zapper.md) for starting/restarting services and viewing 
 
 Read these before making changes:
 
-- **`env-vars.md` in `mp-lb/dev`** - Must read when adding or modifying environment variables
 - **[deployment-runbook.md](docs/tech/deployment-runbook.md)** - Production URLs and secrets checklist
 - **[deployment-setup.md](docs/tech/deployment-setup.md)** - Project deployment setup and infrastructure notes
-- **`style-guide.md` in `mp-lb/dev`** - For significant code changes
-- **`crud.md` in `mp-lb/dev`** - For implementing simple CRUD patterns
-- **`errors.md` in `mp-lb/dev`** - For throwing and handling errors
-- **`trpc.md` in `mp-lb/dev`** - For doing frontend queries/mutations
-- **`logging.md` in `mp-lb/dev`** - For logging on backend (via tRPC context) and frontend
-- **`event-schema.md` in `mp-lb/dev`** - For sending/storing any kind of events: errors, logs, analytics, real time events follow this
+- **`fssstack-backend` skill** - Must use when adding or modifying environment variables; also for CRUD, errors, logging and events
+- **`fssstack-code-style` skill** - For significant code changes
+- **`fssstack-frontend` skill** - For frontend queries/mutations (tRPC)
 
-This project has no dedicated Forum store or `.forum/` sync configuration. Read shared standards with `fm read <file>.md --store mp-lb/dev` (list them with `fm ls --store mp-lb/dev`). Read shared extensions with `fm read shared/fssstack/extensions/<extension>/README.md --store mp-lb/stackforge` (list them with `fm ls shared/fssstack/extensions --store mp-lb/stackforge`).
+This project has no dedicated Forum store or `.forum/` sync configuration. Read shared extensions with `fm read shared/fssstack/extensions/<extension>/README.md --store mp-lb/stackforge` (list them with `fm ls shared/fssstack/extensions --store mp-lb/stackforge`).
 
 ## Project UI
 
