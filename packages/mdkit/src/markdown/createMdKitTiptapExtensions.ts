@@ -1,5 +1,7 @@
 import type { Extensions } from "@tiptap/core";
 import CodeBlockLowlight from "@tiptap/extension-code-block-lowlight";
+import { TaskItem, TaskList } from "@tiptap/extension-list";
+import { TableKit } from "@tiptap/extension-table";
 import { Markdown } from "@tiptap/markdown";
 import Placeholder from "@tiptap/extension-placeholder";
 import StarterKit from "@tiptap/starter-kit";
@@ -9,6 +11,7 @@ import {
 } from "./codeThemes";
 import { MarkdownPasteExtension } from "./MarkdownPasteExtension";
 import { MarkdownSearchExtension } from "./MarkdownSearchExtension";
+import { MdKitTable } from "./MdKitTable";
 
 type CreateMdKitTiptapExtensionsOptions = {
   placeholder?: string;
@@ -60,6 +63,14 @@ export const createMdKitTiptapExtensions = ({
         }),
       ]
     : []),
+  MdKitTable,
+  TableKit.configure({
+    table: false,
+  }),
+  TaskList,
+  TaskItem.configure({
+    nested: true,
+  }),
   Placeholder.configure({
     placeholder,
   }),

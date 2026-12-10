@@ -16,6 +16,17 @@ Known example:
 
 This is a dual-source-of-truth problem. The React `value` is the durable serialized state, while the mounted editor also has internal state.
 
+## GitHub flavored markdown
+
+The editor, the read-only view and the Yjs conversion all support GitHub
+flavored markdown: tables (with column alignment), task lists (nested) and
+strikethrough. The editor and Yjs conversion share one extension list
+(`createMdKitTiptapExtensions`), so a node the editor can show is also one the
+backend can persist.
+
+Edited tables serialize with padded, aligned columns, so a hand-written table
+is reformatted the first time the editor saves it.
+
 ## Rule
 
 A change is not proven correct until it survives a cold restore from serialized data.

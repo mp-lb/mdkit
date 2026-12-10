@@ -692,6 +692,67 @@
   font-weight: 650;
 }
 
+.mp-lb-mdkit-tiptap .tableWrapper {
+  margin: 0.5rem 0;
+  overflow-x: auto;
+}
+
+.mp-lb-mdkit-tiptap th > p,
+.mp-lb-mdkit-tiptap td > p {
+  margin: 0;
+  padding: 0;
+}
+
+.mp-lb-mdkit-tiptap .selectedCell {
+  background: color-mix(in srgb, var(--mp-lb-mdkit-ring) 20%, transparent);
+}
+
+.mp-lb-mdkit-tiptap ul[data-type="taskList"],
+.mp-lb-mdkit-tiptap ul.contains-task-list {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+
+.mp-lb-mdkit-tiptap ul[data-type="taskList"] ul[data-type="taskList"],
+.mp-lb-mdkit-tiptap ul.contains-task-list ul.contains-task-list {
+  padding-left: 1.5rem;
+}
+
+.mp-lb-mdkit-tiptap li[data-type="taskItem"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.mp-lb-mdkit-tiptap li[data-type="taskItem"] > label {
+  flex: none;
+  user-select: none;
+}
+
+.mp-lb-mdkit-tiptap li[data-type="taskItem"] > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mp-lb-mdkit-tiptap li[data-type="taskItem"][data-checked="true"] > div > p {
+  color: var(--mp-lb-mdkit-muted-foreground);
+  text-decoration: line-through;
+}
+
+.mp-lb-mdkit-tiptap li[data-type="taskItem"] input[type="checkbox"],
+.mp-lb-mdkit-tiptap li.task-list-item > input[type="checkbox"] {
+  margin: 0;
+  margin-top: calc((var(--mp-lb-mdkit-line-height) - 1rem) / 2);
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--mp-lb-mdkit-accent);
+}
+
+.mp-lb-mdkit-tiptap li.task-list-item > input[type="checkbox"] {
+  margin-right: 0.5rem;
+  vertical-align: top;
+}
+
 .mp-lb-mdkit-tiptap p.is-editor-empty:first-child::before {
   color: var(--mp-lb-mdkit-muted-foreground);
   content: attr(data-placeholder);

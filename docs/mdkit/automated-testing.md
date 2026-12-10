@@ -42,6 +42,7 @@ Current exact unit coverage exists for:
 - blank-line runs between unchanged paragraph blocks
 - blank-line runs between unchanged list and paragraph blocks
 - blank-line runs between unchanged blockquote and table blocks
+- GitHub flavored markdown tables, task lists and strikethrough through Yjs
 - hydration of expanded blank-line runs as visible empty editor paragraphs
 - normalization of TipTap placeholder paragraphs back to plain markdown newline
   runs

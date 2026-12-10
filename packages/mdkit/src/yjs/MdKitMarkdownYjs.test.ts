@@ -24,6 +24,22 @@ describe("MdKit Markdown/Yjs conversion", () => {
     expect(mdKitYjsToMarkdown(state)).toBe(markdown);
   });
 
+  it("round-trips GitHub flavored markdown tables, task lists and strikethrough", () => {
+    const markdown = [
+      "| Name   | Status      |",
+      "| ------ | ----------- |",
+      "| Tables | **Done**    |",
+      "| Tasks  | ~~Pending~~ |",
+      "",
+      "- [x] Shipped",
+      "- [ ] Not yet",
+    ].join("\n");
+
+    const state = markdownToMdKitYjs(markdown);
+
+    expect(mdKitYjsToMarkdown(state)).toBe(markdown);
+  });
+
   it("round-trips YAML front matter when it is ignored by the editor body", () => {
     const markdown = ['---', 'key: ["value"]', "---", "", "# Title"].join(
       "\n",
