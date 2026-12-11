@@ -1,7 +1,7 @@
 type: fssstack
 name: mdkit
 emoji: 📝
-description: "Shared markdown/MDX toolkit (@mp-lb/mdkit)"
+description: "A toolkit for building rich markdown editors."
 projectSlug: mdkit
 packagePrefix: "@mp-lb"
 shadcnPreset: b1a1M7Tvs
