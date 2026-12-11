@@ -2,9 +2,9 @@ slug: mdkit
 type: github
 remote: mp-lb/mdkit
 emoji: 📝
-description: Build .md experiences with ease.
+description: A toolkit for building rich markdown editors.
 tags:
-- mp-lb
-- fssstack
-- arcnet
+  - mp-lb
+  - fssstack
+  - arcnet
 setupCommand: zap task worktree-setup
