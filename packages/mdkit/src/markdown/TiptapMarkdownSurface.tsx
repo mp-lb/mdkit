@@ -20,12 +20,9 @@ import {
   type MdKitYamlFrontMatter,
 } from "./yamlFrontMatter";
 import { MarkdownBubbleMenu } from "./MarkdownBubbleMenu";
-import { findShortcutOwner } from "./findShortcutOwner";
-import { MarkdownSearchPanel } from "./MarkdownSearchPanel";
-import {
-  markdownSearchPluginKey,
-  type MarkdownSearchMatch,
-} from "./MarkdownSearchExtension";
+import { MarkdownSearchMarkers } from "./search/MarkdownSearchMarkers";
+import { MarkdownSearchPanel } from "./search/MarkdownSearchPanel";
+import { useMarkdownSearch } from "./search/useMarkdownSearch";
 import { normalizeMarkdownSerialization } from "./normalizeMarkdownSerialization";
 import { prepareMarkdownForEditorHydration } from "./prepareMarkdownForEditorHydration";
 import {
@@ -159,7 +156,6 @@ export const TiptapMarkdownSurface = (props: TiptapMarkdownSurfaceProps) => {
     "value" in props && typeof props.value === "string" ? props.value : "";
 
   const editorSurfaceRef = useRef<HTMLDivElement>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const onDebugEventRef = useRef(onDebugEvent);
   const onFocusChangeRef = useRef(onFocusChange);
   const onChangeRef = useRef(props.onChange);
@@ -187,9 +183,6 @@ export const TiptapMarkdownSurface = (props: TiptapMarkdownSurfaceProps) => {
     y: number;
   } | null>(null);
 
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeSearchMatchIndex, setActiveSearchMatchIndex] = useState(0);
   const [activeReferenceTrigger, setActiveReferenceTrigger] =
     useState<MdKitReferenceTriggerState | null>(null);
   const [referenceSuggestions, setReferenceSuggestions] = useState<
@@ -567,39 +560,6 @@ export const TiptapMarkdownSurface = (props: TiptapMarkdownSurfaceProps) => {
     };
   }, [activeReferenceTrigger, editor, updateActiveReferenceTrigger]);
 
-  const searchMatches = useMemo<MarkdownSearchMatch[]>(() => {
-    const query = searchQuery.trim().toLocaleLowerCase();
-
-    if (!editor || query.length === 0) {
-      return [];
-    }
-
-    const matches: MarkdownSearchMatch[] = [];
-
-    editor.state.doc.descendants((node, position) => {
-      if (!node.isText || typeof node.text !== "string") {
-        return;
-      }
-
-      const text = node.text.toLocaleLowerCase();
-      let fromIndex = text.indexOf(query);
-
-      while (fromIndex >= 0) {
-        matches.push({
-          from: position + fromIndex,
-          to: position + fromIndex + query.length,
-        });
-
-        fromIndex = text.indexOf(query, fromIndex + query.length);
-      }
-    });
-
-    return matches;
-  }, [editor, searchQuery, markdownValue]);
-
-  const activeSearchMatchNumber =
-    searchMatches.length === 0 ? 0 : activeSearchMatchIndex + 1;
-
   const canRenderReferenceSuggestions = Boolean(
     activeReferenceTrigger &&
       referenceSuggestionsStyle &&
@@ -612,187 +572,12 @@ export const TiptapMarkdownSurface = (props: TiptapMarkdownSurfaceProps) => {
       referenceLoadingQuery === activeReferenceTrigger.query,
   );
 
-  const scrollActiveSearchMatchIntoView = useCallback(() => {
-    window.requestAnimationFrame(() => {
-      const activeMatch = editorSurfaceRef.current?.querySelector(
-        ".mp-lb-mdkit-search-match-active",
-      );
-
-      if (!activeMatch || !("scrollIntoView" in activeMatch)) {
-        return;
-      }
-
-      activeMatch.scrollIntoView({
-        block: "center",
-        inline: "nearest",
-      });
-    });
-  }, []);
-
-  const selectSearchMatch = useCallback(
-    (matchIndex: number) => {
-      if (!editor || searchMatches.length === 0) {
-        return;
-      }
-
-      const nextIndex =
-        ((matchIndex % searchMatches.length) + searchMatches.length) %
-        searchMatches.length;
-
-      setActiveSearchMatchIndex(nextIndex);
-      editor.view.dispatch(
-        editor.state.tr
-          .setMeta(markdownSearchPluginKey, {
-            activeIndex: nextIndex,
-            matches: searchMatches,
-          })
-          .setMeta("addToHistory", false),
-      );
-      scrollActiveSearchMatchIntoView();
-    },
-    [editor, scrollActiveSearchMatchIntoView, searchMatches],
-  );
-
-  const openSearch = useCallback(() => {
-    if (!search) {
-      return;
-    }
-
-    setSearchOpen(true);
-    window.requestAnimationFrame(() => {
-      searchInputRef.current?.focus();
-      searchInputRef.current?.select();
-    });
-  }, [search]);
-
-  const closeSearch = useCallback(() => {
-    setSearchOpen(false);
-
-    if (!editor) {
-      return;
-    }
-
-    const activeMatch = searchMatches[activeSearchMatchIndex];
-
-    if (!activeMatch) {
-      editor.commands.focus();
-      return;
-    }
-
-    editor
-      .chain()
-      .focus()
-      .setTextSelection({ from: activeMatch.from, to: activeMatch.to })
-      .scrollIntoView()
-      .run();
-  }, [activeSearchMatchIndex, editor, searchMatches]);
-
-  const selectNextSearchMatch = useCallback(() => {
-    selectSearchMatch(activeSearchMatchIndex + 1);
-  }, [activeSearchMatchIndex, selectSearchMatch]);
-
-  const selectPreviousSearchMatch = useCallback(() => {
-    selectSearchMatch(activeSearchMatchIndex - 1);
-  }, [activeSearchMatchIndex, selectSearchMatch]);
-
-  useEffect(() => {
-    if (!search) {
-      setSearchOpen(false);
-      setSearchQuery("");
-    }
-  }, [search]);
-
-  useEffect(() => {
-    if (!search || !editor) {
-      return;
-    }
-
-    const surface = editorSurfaceRef.current;
-
-    if (!surface) {
-      return;
-    }
-
-    const claimFindShortcut = () => findShortcutOwner.claim(surface);
-
-    const handleSearchShortcut = (event: globalThis.KeyboardEvent) => {
-      const isFindShortcut =
-        (event.metaKey || event.ctrlKey) &&
-        !event.altKey &&
-        event.key.toLocaleLowerCase() === "f";
-
-      if (!isFindShortcut) {
-        return;
-      }
-
-      const focusedElement = document.activeElement;
-
-      const nothingFocused =
-        !focusedElement || focusedElement === document.body;
-
-      const handlesShortcut =
-        (focusedElement instanceof Element &&
-          surface.contains(focusedElement)) ||
-        (nothingFocused && findShortcutOwner.owns(surface));
-
-      if (!handlesShortcut) {
-        return;
-      }
-
-      event.preventDefault();
-      openSearch();
-    };
-
-    claimFindShortcut();
-    surface.addEventListener("pointerdown", claimFindShortcut);
-    document.addEventListener("keydown", handleSearchShortcut);
-
-    return () => {
-      findShortcutOwner.release(surface);
-      surface.removeEventListener("pointerdown", claimFindShortcut);
-      document.removeEventListener("keydown", handleSearchShortcut);
-    };
-  }, [editor, openSearch, search]);
-
-  useEffect(() => {
-    setActiveSearchMatchIndex(0);
-  }, [searchQuery]);
-
-  useEffect(() => {
-    if (!searchOpen || searchQuery.trim().length === 0) {
-      editor?.view.dispatch(
-        editor.state.tr
-          .setMeta(markdownSearchPluginKey, {
-            activeIndex: 0,
-            matches: [],
-          })
-          .setMeta("addToHistory", false),
-      );
-      return;
-    }
-
-    const nextActiveSearchMatchIndex = Math.min(
-      activeSearchMatchIndex,
-      Math.max(0, searchMatches.length - 1),
-    );
-
-    editor?.view.dispatch(
-      editor.state.tr
-        .setMeta(markdownSearchPluginKey, {
-          activeIndex: nextActiveSearchMatchIndex,
-          matches: searchMatches,
-        })
-        .setMeta("addToHistory", false),
-    );
-    scrollActiveSearchMatchIntoView();
-  }, [
-    activeSearchMatchIndex,
+  const markdownSearch = useMarkdownSearch({
     editor,
-    scrollActiveSearchMatchIntoView,
-    searchMatches,
-    searchOpen,
-    searchQuery,
-  ]);
+    enabled: search,
+    markdownValue,
+    surfaceRef: editorSurfaceRef,
+  });
 
   useEffect(() => {
     editor?.setEditable(!readOnly);
@@ -1198,17 +983,8 @@ export const TiptapMarkdownSurface = (props: TiptapMarkdownSurfaceProps) => {
         onPointerDownCapture={focusEditorBackgroundOnPointerDown}
         onPointerUpCapture={focusEditorBackgroundOnPointerUp}
       >
-        {search && searchOpen ? (
-          <MarkdownSearchPanel
-            activeMatchNumber={activeSearchMatchNumber}
-            inputRef={searchInputRef}
-            matchCount={searchMatches.length}
-            onClose={closeSearch}
-            onNext={selectNextSearchMatch}
-            onPrevious={selectPreviousSearchMatch}
-            onQueryChange={setSearchQuery}
-            query={searchQuery}
-          />
+        {markdownSearch.isOpen ? (
+          <MarkdownSearchPanel {...markdownSearch.panel} />
         ) : null}
         {activeReferenceTrigger &&
         referenceSuggestionsStyle &&
@@ -1238,6 +1014,14 @@ export const TiptapMarkdownSurface = (props: TiptapMarkdownSurfaceProps) => {
         />
         <div aria-hidden="true" className="mp-lb-mdkit-document-end-spacer" />
       </div>
+      {markdownSearch.isOpen ? (
+        <MarkdownSearchMarkers
+          activeMatchIndex={markdownSearch.shownIndex}
+          markers={markdownSearch.markers}
+          onSelect={markdownSearch.selectMatch}
+          scrollbarWidth={markdownSearch.scrollbarWidth}
+        />
+      ) : null}
     </div>
   );
 };

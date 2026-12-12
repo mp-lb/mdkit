@@ -1,10 +1,12 @@
-import { ChevronDown, ChevronUp, Search, X } from "lucide-react";
+import { CaseSensitive, ChevronDown, ChevronUp, Search, X } from "lucide-react";
 import type { FormEvent, KeyboardEvent, RefObject } from "react";
 
 type MarkdownSearchPanelProps = {
   activeMatchNumber: number;
+  caseSensitive: boolean;
   inputRef: RefObject<HTMLInputElement | null>;
   matchCount: number;
+  onCaseSensitiveChange: (caseSensitive: boolean) => void;
   onClose: () => void;
   onPrevious: () => void;
   onNext: () => void;
@@ -14,8 +16,10 @@ type MarkdownSearchPanelProps = {
 
 export const MarkdownSearchPanel = ({
   activeMatchNumber,
+  caseSensitive,
   inputRef,
   matchCount,
+  onCaseSensitiveChange,
   onClose,
   onPrevious,
   onNext,
@@ -64,13 +68,25 @@ export const MarkdownSearchPanel = ({
         type="search"
         value={query}
       />
-      <span className="mp-lb-mdkit-search-status">{matchStatus}</span>
+      <span aria-live="polite" className="mp-lb-mdkit-search-status">
+        {matchStatus}
+      </span>
+      <button
+        aria-label="Match case"
+        aria-pressed={caseSensitive}
+        className="mp-lb-mdkit-search-button mp-lb-mdkit-search-toggle"
+        onClick={() => onCaseSensitiveChange(!caseSensitive)}
+        title="Match case"
+        type="button"
+      >
+        <CaseSensitive aria-hidden="true" />
+      </button>
       <button
         aria-label="Previous match"
         className="mp-lb-mdkit-search-button"
         disabled={matchCount === 0}
         onClick={onPrevious}
-        title="Previous match"
+        title="Previous match (Shift+Enter)"
         type="button"
       >
         <ChevronUp aria-hidden="true" />
@@ -79,7 +95,7 @@ export const MarkdownSearchPanel = ({
         aria-label="Next match"
         className="mp-lb-mdkit-search-button"
         disabled={matchCount === 0}
-        title="Next match"
+        title="Next match (Enter)"
         type="submit"
       >
         <ChevronDown aria-hidden="true" />
@@ -88,7 +104,7 @@ export const MarkdownSearchPanel = ({
         aria-label="Close search"
         className="mp-lb-mdkit-search-button"
         onClick={onClose}
-        title="Close search"
+        title="Close search (Esc)"
         type="button"
       >
         <X aria-hidden="true" />

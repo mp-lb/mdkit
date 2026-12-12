@@ -10,7 +10,7 @@ import {
   type MdKitSyntaxHighlightingOptions,
 } from "./codeThemes";
 import { MarkdownPasteExtension } from "./MarkdownPasteExtension";
-import { MarkdownSearchExtension } from "./MarkdownSearchExtension";
+import { MarkdownSearchExtension } from "./search/MarkdownSearchExtension";
 import { MdKitTable } from "./MdKitTable";
 
 type CreateMdKitTiptapExtensionsOptions = {

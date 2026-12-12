@@ -125,11 +125,7 @@ describe("MdKitEditor", () => {
 
   it("marks the editor as document-margined when requested", async () => {
     const { container } = render(
-      <MdKitEditor
-        documentMargins
-        value={firstMarkdown}
-        onChange={() => {}}
-      />,
+      <MdKitEditor documentMargins value={firstMarkdown} onChange={() => {}} />,
     );
 
     await waitFor(() => {
@@ -188,13 +184,9 @@ describe("MdKitEditor", () => {
   it("keeps code block spacing compact and configurable", () => {
     const css = readFileSync(resolve(__dirname, "../styles.css"), "utf8");
 
-    const codeBlockRule = css.match(
-      /\.mp-lb-mdkit-tiptap pre\s*{[^}]*}/s,
-    )?.[0];
+    const codeBlockRule = css.match(/\.mp-lb-mdkit-tiptap pre\s*{[^}]*}/s)?.[0];
 
-    expect(css).toMatch(
-      /--mp-lb-mdkit-code-block-padding:\s*0\.75rem 1rem;/,
-    );
+    expect(css).toMatch(/--mp-lb-mdkit-code-block-padding:\s*0\.75rem 1rem;/);
     expect(codeBlockRule).toContain(
       "padding: var(--mp-lb-mdkit-code-block-padding);",
     );
@@ -227,9 +219,7 @@ describe("MdKitEditor", () => {
       expect(container.querySelector(".ProseMirror")).toBeTruthy();
     });
 
-    expect(
-      container.querySelector(".mp-lb-mdkit-editor-content"),
-    ).toBeTruthy();
+    expect(container.querySelector(".mp-lb-mdkit-editor-content")).toBeTruthy();
     expect(
       container.querySelector(".mp-lb-mdkit-document-end-spacer"),
     ).toBeTruthy();
@@ -492,7 +482,9 @@ describe("MdKitEditor", () => {
 
     await waitFor(() => {
       expect(container.querySelector(".ProseMirror pre")).toBeTruthy();
-      expect(container.querySelector(".ProseMirror .hljs-keyword")).toBeTruthy();
+      expect(
+        container.querySelector(".ProseMirror .hljs-keyword"),
+      ).toBeTruthy();
     });
   });
 
@@ -738,6 +730,77 @@ describe("MdKitEditor", () => {
 
     await waitFor(() => {
       expect(screen.getByText("2 of 2")).toBeTruthy();
+    });
+  });
+
+  it("moves between matches with Ctrl+G and Shift+Ctrl+G", async () => {
+    const { container } = render(
+      <MdKitEditor
+        readOnly
+        search
+        value="One match. Two match. Three match."
+      />,
+    );
+
+    await waitFor(() => {
+      expect(container.querySelector(".ProseMirror")).toBeTruthy();
+    });
+
+    fireEvent.keyDown(document, { ctrlKey: true, key: "f" });
+
+    const searchInput = await screen.findByRole("searchbox", {
+      name: "Search document",
+    });
+
+    fireEvent.change(searchInput, { target: { value: "match" } });
+
+    await waitFor(() => {
+      expect(screen.getByText("1 of 3")).toBeTruthy();
+    });
+
+    fireEvent.keyDown(document, { ctrlKey: true, key: "g" });
+
+    await waitFor(() => {
+      expect(screen.getByText("2 of 3")).toBeTruthy();
+    });
+
+    fireEvent.keyDown(document, { ctrlKey: true, key: "G", shiftKey: true });
+    fireEvent.keyDown(document, { ctrlKey: true, key: "G", shiftKey: true });
+
+    await waitFor(() => {
+      expect(screen.getByText("3 of 3")).toBeTruthy();
+    });
+  });
+
+  it("narrows matches with the match case toggle", async () => {
+    const { container } = render(
+      <MdKitEditor readOnly search value="Forum forum FORUM" />,
+    );
+
+    await waitFor(() => {
+      expect(container.querySelector(".ProseMirror")).toBeTruthy();
+    });
+
+    fireEvent.keyDown(document, { ctrlKey: true, key: "f" });
+
+    const searchInput = await screen.findByRole("searchbox", {
+      name: "Search document",
+    });
+
+    fireEvent.change(searchInput, { target: { value: "forum" } });
+
+    await waitFor(() => {
+      expect(screen.getByText("1 of 3")).toBeTruthy();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Match case" }));
+
+    await waitFor(() => {
+      expect(screen.getByText("1 of 1")).toBeTruthy();
+      expect(
+        container.querySelector(".mp-lb-mdkit-search-match-active")
+          ?.textContent,
+      ).toBe("forum");
     });
   });
 
