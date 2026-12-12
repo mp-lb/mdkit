@@ -14,7 +14,7 @@ Read the shared architecture philosophy in the `fssstack-code-style` skill (modu
 
 ### Related tooling
 
-Shared tooling is developed in sibling checkouts under `~/Work`: Zapper (`zapper`) runs tasks, Forum (`forum`) provides `fm`, Tools (`tools`) provides ArcNet, and the Stackforge skill set (`mp-lb/stackforge`) owns setup conventions. When a change belongs in an owned dependency, inspect and update that source repository as needed, follow its `AGENTS.md`, then rebuild/relink the CLI or update the consuming dependency. Verify the command resolves to the intended build.
+Shared tooling is developed in sibling checkouts under `~/Work`: Zapper (`zapper`) runs tasks, Forum (`forum`) provides `fm`, Tools (`tools`) provides ArcNet, and the FSS Stack and ArcNet stores (`mp-lb/fssstack`, `mp-lb/arcnet`) own setup conventions. When a change belongs in an owned dependency, inspect and update that source repository as needed, follow its `AGENTS.md`, then rebuild/relink the CLI or update the consuming dependency. Verify the command resolves to the intended build.
 
 ### Development
 
@@ -32,7 +32,7 @@ Read these before making changes:
 - **`fssstack-code-style` skill** - For significant code changes
 - **`fssstack-frontend` skill** - For frontend queries/mutations (tRPC)
 
-This project has no dedicated Forum store or `.forum/` sync configuration. Read shared extensions with `fm read shared/fssstack/extensions/<extension>/README.md --store mp-lb/stackforge` (list them with `fm ls shared/fssstack/extensions --store mp-lb/stackforge`).
+This project has no dedicated Forum store or `.forum/` sync configuration. Read shared extensions with `fm read extensions/<extension>/README.md --store mp-lb/fssstack` (list them with `fm ls extensions --store mp-lb/fssstack`).
 
 ## Project UI
 
