@@ -741,6 +741,83 @@ describe("MdKitEditor", () => {
     });
   });
 
+  it("opens search in a read-only editor when nothing has focus", async () => {
+    const { container } = render(
+      <MdKitEditor readOnly search value="Read-only paragraph." />,
+    );
+
+    await waitFor(() => {
+      expect(container.querySelector(".ProseMirror")).toBeTruthy();
+    });
+
+    fireEvent.keyDown(document, { ctrlKey: true, key: "f" });
+
+    const searchInput = await screen.findByRole("searchbox", {
+      name: "Search document",
+    });
+
+    fireEvent.change(searchInput, { target: { value: "paragraph" } });
+
+    await waitFor(() => {
+      expect(screen.getByText("1 of 1")).toBeTruthy();
+    });
+  });
+
+  it("leaves the find shortcut alone when focus is outside the editor", async () => {
+    const { container } = render(
+      <>
+        <input aria-label="External input" />
+        <MdKitEditor readOnly search value="Read-only paragraph." />
+      </>,
+    );
+
+    await waitFor(() => {
+      expect(container.querySelector(".ProseMirror")).toBeTruthy();
+    });
+
+    screen.getByLabelText("External input").focus();
+    fireEvent.keyDown(document, { ctrlKey: true, key: "f" });
+
+    expect(screen.queryByRole("searchbox", { name: "Search document" })).toBe(
+      null,
+    );
+  });
+
+  it("opens search only in the most recently clicked editor", async () => {
+    const { container } = render(
+      <>
+        <div data-testid="first">
+          <MdKitEditor readOnly search value="First document." />
+        </div>
+        <div data-testid="second">
+          <MdKitEditor readOnly search value="Second document." />
+        </div>
+      </>,
+    );
+
+    await waitFor(() => {
+      expect(container.querySelectorAll(".ProseMirror")).toHaveLength(2);
+    });
+
+    const firstSurface = screen
+      .getByTestId("first")
+      .querySelector(".mp-lb-mdkit-editor-surface");
+
+    if (!(firstSurface instanceof HTMLElement)) {
+      throw new Error("Expected the first editor surface.");
+    }
+
+    fireEvent.pointerDown(firstSurface);
+    fireEvent.keyDown(document, { ctrlKey: true, key: "f" });
+
+    await screen.findByRole("searchbox", { name: "Search document" });
+
+    expect(screen.getAllByRole("searchbox")).toHaveLength(1);
+    expect(
+      screen.getByTestId("first").querySelector(".mp-lb-mdkit-search-panel"),
+    ).toBeTruthy();
+  });
+
   it("inserts reference suggestions as markdown links", async () => {
     const changes: string[] = [];
     const { container } = render(

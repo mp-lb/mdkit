@@ -22,6 +22,11 @@ type MdKitEditorBaseProps = {
   onFocusChange?: (focused: boolean) => void;
   readOnly?: boolean;
   references?: MdKitReferencesOptions;
+  /**
+   * Opt in to the find bar (Ctrl/Cmd+F). Works in read-only editors too: when
+   * nothing on the page has focus, the editor most recently mounted or clicked
+   * takes the shortcut.
+   */
   search?: boolean;
   style?: CSSProperties;
   syntaxHighlighting?: boolean | MdKitSyntaxHighlightingOptions;

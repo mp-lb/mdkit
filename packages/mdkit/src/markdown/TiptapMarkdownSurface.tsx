@@ -20,6 +20,7 @@ import {
   type MdKitYamlFrontMatter,
 } from "./yamlFrontMatter";
 import { MarkdownBubbleMenu } from "./MarkdownBubbleMenu";
+import { findShortcutOwner } from "./findShortcutOwner";
 import { MarkdownSearchPanel } from "./MarkdownSearchPanel";
 import {
   markdownSearchPluginKey,
@@ -706,6 +707,14 @@ export const TiptapMarkdownSurface = (props: TiptapMarkdownSurfaceProps) => {
       return;
     }
 
+    const surface = editorSurfaceRef.current;
+
+    if (!surface) {
+      return;
+    }
+
+    const claimFindShortcut = () => findShortcutOwner.claim(surface);
+
     const handleSearchShortcut = (event: globalThis.KeyboardEvent) => {
       const isFindShortcut =
         (event.metaKey || event.ctrlKey) &&
@@ -716,10 +725,17 @@ export const TiptapMarkdownSurface = (props: TiptapMarkdownSurfaceProps) => {
         return;
       }
 
-      if (
-        document.activeElement instanceof Element &&
-        !editorSurfaceRef.current?.contains(document.activeElement)
-      ) {
+      const focusedElement = document.activeElement;
+
+      const nothingFocused =
+        !focusedElement || focusedElement === document.body;
+
+      const handlesShortcut =
+        (focusedElement instanceof Element &&
+          surface.contains(focusedElement)) ||
+        (nothingFocused && findShortcutOwner.owns(surface));
+
+      if (!handlesShortcut) {
         return;
       }
 
@@ -727,9 +743,13 @@ export const TiptapMarkdownSurface = (props: TiptapMarkdownSurfaceProps) => {
       openSearch();
     };
 
+    claimFindShortcut();
+    surface.addEventListener("pointerdown", claimFindShortcut);
     document.addEventListener("keydown", handleSearchShortcut);
 
     return () => {
+      findShortcutOwner.release(surface);
+      surface.removeEventListener("pointerdown", claimFindShortcut);
       document.removeEventListener("keydown", handleSearchShortcut);
     };
   }, [editor, openSearch, search]);
