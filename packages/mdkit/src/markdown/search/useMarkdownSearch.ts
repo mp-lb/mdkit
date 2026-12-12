@@ -41,9 +41,13 @@ const showMatches = (
 
 const scrollActiveMatchIntoView = (surface: HTMLElement | null) => {
   window.requestAnimationFrame(() => {
-    surface
-      ?.querySelector(".mp-lb-mdkit-search-match-active")
-      ?.scrollIntoView({ block: "center", inline: "nearest" });
+    const activeMatch = surface?.querySelector(
+      ".mp-lb-mdkit-search-match-active",
+    );
+
+    if (activeMatch && "scrollIntoView" in activeMatch) {
+      activeMatch.scrollIntoView({ block: "center", inline: "nearest" });
+    }
   });
 };
 
