@@ -1766,7 +1766,7 @@ title: "MdKitEditor"
 function MdKitEditor(props: MdKitEditorProps): Element;
 ```
 
-Defined in: [packages/mdkit/src/markdown/MdKitEditor.tsx:54](https://github.com/mp-lb/mdkit/blob/main/packages/mdkit/src/markdown/MdKitEditor.tsx#L54)
+Defined in: [packages/mdkit/src/markdown/MdKitEditor.tsx:59](https://github.com/mp-lb/mdkit/blob/main/packages/mdkit/src/markdown/MdKitEditor.tsx#L59)
 
 Markdown-first rich text editor. Behaves like a controlled textarea in local
 mode and switches to a Yjs-backed engine when given a collaboration session.
@@ -3117,7 +3117,7 @@ title: "MdKitEditorProps"
 type MdKitEditorProps = CollaborativeMdKitEditorProps | LocalMdKitEditorProps;
 ```
 
-Defined in: [packages/mdkit/src/markdown/MdKitEditor.tsx:42](https://github.com/mp-lb/mdkit/blob/main/packages/mdkit/src/markdown/MdKitEditor.tsx#L42)
+Defined in: [packages/mdkit/src/markdown/MdKitEditor.tsx:47](https://github.com/mp-lb/mdkit/blob/main/packages/mdkit/src/markdown/MdKitEditor.tsx#L47)
 
 
 ---
