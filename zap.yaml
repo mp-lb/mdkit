@@ -71,6 +71,7 @@ tasks:
       - pnpm lint
   check:
     cmds:
+      - pnpm -r --include-workspace-root --if-present run docs:gen
       - pnpm lint
       - pnpm turbo run typecheck
   build:
