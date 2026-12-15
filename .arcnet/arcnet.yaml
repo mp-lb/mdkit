@@ -7,6 +7,9 @@ vercel:
   sites:
     docs:
       domain: mdkit.mp-lb.dev
+      aliases:
+        - domain: mdkit.mplb.dev
+          dnsZone: mplb.dev
       mode: new
       projectName: arcnet.mdkit.docs
       root: apps/docs
