@@ -8,8 +8,8 @@ Frontend primitives for document editing flows:
 - `useMdKitDocumentVersions` and `VersionHistoryPanel` for version browsing and restore flows
 - `useMdKitCollaboration` for wiring the same editor into a Hocuspocus/Yjs session
 
-📖 **Full documentation: [mdkit.mp-lb.dev](https://mdkit.mp-lb.dev/)** — guide,
-recipes, and the generated [API reference](https://mdkit.mp-lb.dev/docs/reference).
+📖 **Full documentation: [mdkit.mplb.dev](https://mdkit.mplb.dev/)** — guide,
+recipes, and the generated [API reference](https://mdkit.mplb.dev/docs/reference).
 
 ## Install
 
@@ -135,5 +135,5 @@ package in unconnected and connected modes.
 Published library docs live under [`docs/public/`](./docs/public) — the
 hand-written guide plus the TypeDoc-generated [`reference/`](./docs/public/reference)
 (never hand-edited; run `pnpm docs:gen` to regenerate). They are rendered as a
-site at [mdkit.mp-lb.dev](https://mdkit.mp-lb.dev/). Internal project notes live
+site at [mdkit.mplb.dev](https://mdkit.mplb.dev/). Internal project notes live
 in the repository under [`../../docs/mdkit`](../../docs/mdkit).

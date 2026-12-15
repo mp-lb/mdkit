@@ -6,7 +6,7 @@ Everything is automated through GitHub Actions.
 
 | Surface | URL |
 |---------|-----|
-| Docs | `https://mdkit.mp-lb.dev` by default, unless `docs_domain` is overridden |
+| Docs | `https://mdkit.mplb.dev` by default, unless `docs_domain` is overridden |
 | npm | `@mp-lb/mdkit` |
 
 ## Required Secrets

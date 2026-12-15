@@ -18,15 +18,7 @@ The service account in `GCP_SA_KEY` needs access to read and write that bucket.
 
 ## Cloudflare
 
-Terraform manages the DNS record for `mdkit.mp-lb.dev`.
-
-- `mp-lb.dev` must exist as a Cloudflare zone.
-- Create or update a Cloudflare API token with:
-  - `Zone -> Zone -> Read`
-  - `Zone -> DNS -> Edit`
-- Scope the token to `Zone Resources -> Include -> Specific zone -> mp-lb.dev`.
-- Add the token as `CLOUDFLARE_API_TOKEN`.
-- Add the `mp-lb.dev` zone ID as `CLOUDFLARE_ZONE_ID`.
+ArcNet manages the Vercel records for `mdkit.mplb.dev` and the legacy alias `mdkit.mp-lb.dev`. The deployment token needs Zone Read and DNS Edit on both zones. Keep the alias until existing links have migrated.
 
 ## Vercel
 
@@ -46,8 +38,7 @@ Required:
 | `GCP_PROJECT_ID` | GCP project ID that owns the Terraform state bucket |
 | `GCP_SA_KEY` | Service account JSON with access to the state bucket |
 | `VERCEL_API_TOKEN` | Vercel API token |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare DNS token scoped to `mp-lb.dev` |
-| `CLOUDFLARE_ZONE_ID` | Cloudflare zone ID for `mp-lb.dev` |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare DNS token for both zones |
 | `NPM_TOKEN` | npm automation token |
 
 Optional:

@@ -3,13 +3,13 @@ project: mdkit
 environment: mp-lb
 repository: mp-lb/mdkit
 vercel:
-  dnsZone: mp-lb.dev
+  dnsZone: mplb.dev
   sites:
     docs:
-      domain: mdkit.mp-lb.dev
+      domain: mdkit.mplb.dev
       aliases:
-        - domain: mdkit.mplb.dev
-          dnsZone: mplb.dev
+        - domain: mdkit.mp-lb.dev
+          dnsZone: mp-lb.dev
       mode: new
       projectName: arcnet.mdkit.docs
       root: apps/docs
