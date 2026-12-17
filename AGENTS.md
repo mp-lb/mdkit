@@ -10,7 +10,7 @@ Read [PRODUCT.md](PRODUCT.md) if you need to understand the product.
 - **`server`** - Node.js-only infrastructure: tRPC instance (`t`), logger, context types. Only import from backend.
 - **`trpc`** - The tRPC router and procedures. Exports `createTrpcRouter` and `AppRouter` type.
 
-Read the shared architecture philosophy in the `mplb/knowledge::frameworks/fssstack/code-style/README.md` (modular monolith).
+Read the shared architecture philosophy in the `mplb/knowledge::development/typescript/modular-monolith.md` (modular monolith).
 
 ### Related tooling
 
@@ -29,7 +29,7 @@ Read these before making changes:
 - **[deployment-runbook.md](docs/tech/deployment-runbook.md)** - Production URLs and secrets checklist
 - **[deployment-setup.md](docs/tech/deployment-setup.md)** - Project deployment setup and infrastructure notes
 - **`mplb/knowledge::frameworks/fssstack/backend/README.md`** - Must use when adding or modifying environment variables; also for CRUD, errors, logging and events
-- **`mplb/knowledge::frameworks/fssstack/code-style/README.md`** - For significant code changes
+- **`mplb/knowledge::development/typescript/README.md`** - For significant code changes
 - **`mplb/knowledge::frameworks/fssstack/frontend/README.md`** - For frontend queries/mutations (tRPC)
 
 This project has no dedicated Forum store or `.forum/` sync configuration. FSS Stack extensions are guides (`mplb/knowledge::frameworks/fssstack/extend/README.md` lists them).
@@ -47,5 +47,3 @@ For small changes, run `zap t check` to run linting and typechecking. For bigger
 The developer will do most of the manual testing.
 
 You can test for debugging purposes but if there's auth its probably better to leave it to the developer.
-
-Edit `AGENTS.md` and run `cp AGENTS.md CLAUDE.md`. Commit both files together.
