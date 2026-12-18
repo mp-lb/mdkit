@@ -654,6 +654,12 @@
   margin: 0;
 }
 
+/* List items already provide the gap between rows. */
+.mp-lb-mdkit-tiptap li > :is(p, ul, ol),
+.mp-lb-mdkit-tiptap li[data-type="taskItem"] > div > :is(p, ul, ol) {
+  padding-block: 0;
+}
+
 .mp-lb-mdkit-tiptap li > * + * {
   margin-top: calc(var(--mp-lb-mdkit-block-gap) * 0.5);
 }
