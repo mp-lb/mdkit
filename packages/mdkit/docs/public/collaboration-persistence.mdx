@@ -55,11 +55,11 @@ reads and writes inside `fetch` and `store`.
 ```ts
 import { Database } from "@hocuspocus/extension-database";
 import { Server } from "@hocuspocus/server";
-import { CheckpointPolicy } from "@mp-lb/mdkit/core";
+import { CheckpointPolicy } from "@mplb/mdkit/core";
 import {
   createMdKitBackend,
   type MdKitBackendStore,
-} from "@mp-lb/mdkit/server";
+} from "@mplb/mdkit/server";
 
 const mdkit = createMdKitBackend({
   store: createYourDocumentStore(),
@@ -131,7 +131,7 @@ The simplest flow is:
 Mdkit exposes Yjs helpers for that seed/reset work:
 
 ```ts
-import { yjs } from "@mp-lb/mdkit";
+import { yjs } from "@mplb/mdkit";
 
 const state = existingState ?? yjs.markdownToMdKitYjs(currentMarkdown);
 ```

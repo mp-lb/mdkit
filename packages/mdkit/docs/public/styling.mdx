@@ -7,7 +7,7 @@ import the stylesheet once. It gives the editor a reset-resistant markdown
 baseline and exposes CSS variables for theme changes.
 
 ```ts
-import "@mp-lb/mdkit/styles.css";
+import "@mplb/mdkit/styles.css";
 ```
 
 Without this stylesheet, the editor still works, but headings, lists,
@@ -32,7 +32,7 @@ Import the stylesheet after global reset styles when possible:
 
 ```ts
 import "./app.css";
-import "@mp-lb/mdkit/styles.css";
+import "@mplb/mdkit/styles.css";
 ```
 
 If your bundler or framework controls CSS order differently, make sure the
@@ -44,8 +44,8 @@ mdkit stylesheet is not overridden by a later broad reset such as
 The simplest setup is:
 
 ```tsx
-import { MdKitEditor } from "@mp-lb/mdkit";
-import "@mp-lb/mdkit/styles.css";
+import { MdKitEditor } from "@mplb/mdkit";
+import "@mplb/mdkit/styles.css";
 
 export function Editor({ markdown, setMarkdown }) {
   return <MdKitEditor value={markdown} onChange={setMarkdown} />;
@@ -349,7 +349,7 @@ import {
   MdKitEditor,
   createMdKitEditorThemeStyle,
   darkMdKitEditorTheme,
-} from "@mp-lb/mdkit";
+} from "@mplb/mdkit";
 
 const style = createMdKitEditorThemeStyle({
   ...darkMdKitEditorTheme,

@@ -1,4 +1,4 @@
-import { createClientLogger } from "@mp-lb/fssstack-platform/logger/client";
+import { createClientLogger } from "@mplb/fssstack-platform/logger/client";
 import { env } from "./config";
 
 export const logger = createClientLogger({

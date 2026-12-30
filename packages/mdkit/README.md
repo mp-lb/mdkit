@@ -1,4 +1,4 @@
-# `@mp-lb/mdkit`
+# `@mplb/mdkit`
 
 Frontend primitives for document editing flows:
 
@@ -14,7 +14,7 @@ recipes, and the generated [API reference](https://mdkit.mplb.dev/docs/reference
 ## Install
 
 ```bash
-pnpm add @mp-lb/mdkit
+pnpm add @mplb/mdkit
 ```
 
 The editor behavior does not require package CSS. Import the optional stylesheet
@@ -22,15 +22,15 @@ when you want mdkit's reset-resistant markdown baseline and CSS-variable theme
 system:
 
 ```ts
-import "@mp-lb/mdkit/styles.css";
+import "@mplb/mdkit/styles.css";
 ```
 
 ## Quick Start
 
 ```tsx
 import { useState } from "react";
-import { MdKitEditor } from "@mp-lb/mdkit";
-import "@mp-lb/mdkit/styles.css";
+import { MdKitEditor } from "@mplb/mdkit";
+import "@mplb/mdkit/styles.css";
 
 export function MarkdownEditorExample() {
   const [markdown, setMarkdown] = useState("# Hello markdown");
@@ -62,7 +62,7 @@ import {
   MdKitDocumentToolbar,
   MdKitEditor,
   useMdKitDocument,
-} from "@mp-lb/mdkit";
+} from "@mplb/mdkit";
 
 const document = useMdKitDocument({
   adapter,
@@ -89,7 +89,7 @@ The storage adapter provides `readDocument`, `writeDocument`, and optional
 import {
   VersionHistoryPanel,
   useMdKitDocumentVersions,
-} from "@mp-lb/mdkit";
+} from "@mplb/mdkit";
 
 const versions = useMdKitDocumentVersions({
   adapter,
@@ -111,7 +111,7 @@ const versions = useMdKitDocumentVersions({
 import {
   MdKitEditor,
   useMdKitCollaboration,
-} from "@mp-lb/mdkit";
+} from "@mplb/mdkit";
 
 const collaboration = useMdKitCollaboration({
   collaborator: {

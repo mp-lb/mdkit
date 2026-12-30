@@ -12,14 +12,14 @@ checkpoint history, or collaboration. Persistence, checkpoint history, and
 collaboration are optional layers that can be added independently.
 
 ```bash
-pnpm add @mp-lb/mdkit
+pnpm add @mplb/mdkit
 ```
 
 Import the stylesheet once if you want reset-resistant markdown defaults and
 generic fallback styling for the base panels:
 
 ```ts
-import "@mp-lb/mdkit/styles.css";
+import "@mplb/mdkit/styles.css";
 ```
 
 See [Styling](./styling.md) for reset handling, dark mode, fonts, sizing, and
@@ -33,8 +33,8 @@ state.
 
 ```tsx
 import { useState } from "react";
-import { MdKitEditor } from "@mp-lb/mdkit";
-import "@mp-lb/mdkit/styles.css";
+import { MdKitEditor } from "@mplb/mdkit";
+import "@mplb/mdkit/styles.css";
 
 export function MarkdownEditorExample() {
   const [markdown, setMarkdown] = useState("# Hello markdown");
@@ -51,8 +51,8 @@ and `fillHeight` sizing contract as `MdKitEditor`, but it does not mount Tiptap
 or ProseMirror.
 
 ```tsx
-import { MdKitView } from "@mp-lb/mdkit";
-import "@mp-lb/mdkit/styles.css";
+import { MdKitView } from "@mplb/mdkit";
+import "@mplb/mdkit/styles.css";
 
 export function MarkdownPreview({ markdown }: { markdown: string }) {
   return <MdKitView fillHeight value={markdown} />;
@@ -88,8 +88,8 @@ import {
   useMdKitDocument,
   useMdKitDocumentVersions,
   type MdKitDocumentVersionDetail,
-} from "@mp-lb/mdkit";
-import { createMdKitTrpcAdapter } from "@mp-lb/mdkit/trpc/client";
+} from "@mplb/mdkit";
+import { createMdKitTrpcAdapter } from "@mplb/mdkit/trpc/client";
 import { createTRPCProxyClient, httpBatchLink } from "@trpc/client";
 import type { AppRouter } from "./server";
 
@@ -198,13 +198,13 @@ import { createHTTPServer } from "@trpc/server/adapters/standalone";
 import { Database } from "@hocuspocus/extension-database";
 import { Server } from "@hocuspocus/server";
 import { WebSocketServer } from "ws";
-import { CheckpointPolicy } from "@mp-lb/mdkit/core";
+import { CheckpointPolicy } from "@mplb/mdkit/core";
 import { t } from "./trpc";
 import {
   createMdKitBackend,
   type MdKitBackendStore,
-} from "@mp-lb/mdkit/server";
-import { createMdKitTrpcRouter } from "@mp-lb/mdkit/trpc/server";
+} from "@mplb/mdkit/server";
+import { createMdKitTrpcRouter } from "@mplb/mdkit/trpc/server";
 
 const store: MdKitBackendStore = createYourDocumentStore();
 

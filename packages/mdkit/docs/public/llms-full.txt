@@ -161,11 +161,11 @@ reads and writes inside `fetch` and `store`.
 ```ts
 import { Database } from "@hocuspocus/extension-database";
 import { Server } from "@hocuspocus/server";
-import { CheckpointPolicy } from "@mp-lb/mdkit/core";
+import { CheckpointPolicy } from "@mplb/mdkit/core";
 import {
   createMdKitBackend,
   type MdKitBackendStore,
-} from "@mp-lb/mdkit/server";
+} from "@mplb/mdkit/server";
 
 const mdkit = createMdKitBackend({
   store: createYourDocumentStore(),
@@ -237,7 +237,7 @@ The simplest flow is:
 Mdkit exposes Yjs helpers for that seed/reset work:
 
 ```ts
-import { yjs } from "@mp-lb/mdkit";
+import { yjs } from "@mplb/mdkit";
 
 const state = existingState ?? yjs.markdownToMdKitYjs(currentMarkdown);
 ```
@@ -273,14 +273,14 @@ checkpoint history, or collaboration. Persistence, checkpoint history, and
 collaboration are optional layers that can be added independently.
 
 ```bash
-pnpm add @mp-lb/mdkit
+pnpm add @mplb/mdkit
 ```
 
 Import the stylesheet once if you want reset-resistant markdown defaults and
 generic fallback styling for the base panels:
 
 ```ts
-import "@mp-lb/mdkit/styles.css";
+import "@mplb/mdkit/styles.css";
 ```
 
 See [Styling](./styling.md) for reset handling, dark mode, fonts, sizing, and
@@ -294,8 +294,8 @@ state.
 
 ```tsx
 import { useState } from "react";
-import { MdKitEditor } from "@mp-lb/mdkit";
-import "@mp-lb/mdkit/styles.css";
+import { MdKitEditor } from "@mplb/mdkit";
+import "@mplb/mdkit/styles.css";
 
 export function MarkdownEditorExample() {
   const [markdown, setMarkdown] = useState("# Hello markdown");
@@ -312,8 +312,8 @@ and `fillHeight` sizing contract as `MdKitEditor`, but it does not mount Tiptap
 or ProseMirror.
 
 ```tsx
-import { MdKitView } from "@mp-lb/mdkit";
-import "@mp-lb/mdkit/styles.css";
+import { MdKitView } from "@mplb/mdkit";
+import "@mplb/mdkit/styles.css";
 
 export function MarkdownPreview({ markdown }: { markdown: string }) {
   return <MdKitView fillHeight value={markdown} />;
@@ -349,8 +349,8 @@ import {
   useMdKitDocument,
   useMdKitDocumentVersions,
   type MdKitDocumentVersionDetail,
-} from "@mp-lb/mdkit";
-import { createMdKitTrpcAdapter } from "@mp-lb/mdkit/trpc/client";
+} from "@mplb/mdkit";
+import { createMdKitTrpcAdapter } from "@mplb/mdkit/trpc/client";
 import { createTRPCProxyClient, httpBatchLink } from "@trpc/client";
 import type { AppRouter } from "./server";
 
@@ -459,13 +459,13 @@ import { createHTTPServer } from "@trpc/server/adapters/standalone";
 import { Database } from "@hocuspocus/extension-database";
 import { Server } from "@hocuspocus/server";
 import { WebSocketServer } from "ws";
-import { CheckpointPolicy } from "@mp-lb/mdkit/core";
+import { CheckpointPolicy } from "@mplb/mdkit/core";
 import { t } from "./trpc";
 import {
   createMdKitBackend,
   type MdKitBackendStore,
-} from "@mp-lb/mdkit/server";
-import { createMdKitTrpcRouter } from "@mp-lb/mdkit/trpc/server";
+} from "@mplb/mdkit/server";
+import { createMdKitTrpcRouter } from "@mplb/mdkit/trpc/server";
 
 const store: MdKitBackendStore = createYourDocumentStore();
 
@@ -806,7 +806,7 @@ import {
   useMdKitDocument,
   useMdKitDocumentVersions,
   type MdKitDocumentAdapter,
-} from "@mp-lb/mdkit";
+} from "@mplb/mdkit";
 
 function PlainTextDocument({
   adapter,
@@ -5270,12 +5270,12 @@ import websocket from "@fastify/websocket";
 import { Database } from "@hocuspocus/extension-database";
 import { Server } from "@hocuspocus/server";
 import Fastify from "fastify";
-import { CheckpointPolicy } from "@mp-lb/mdkit/core";
+import { CheckpointPolicy } from "@mplb/mdkit/core";
 import {
   createMdKitBackend,
   type MdKitBackendStore,
-} from "@mp-lb/mdkit/server";
-import { registerMdKitFastify } from "@mp-lb/mdkit/fastify";
+} from "@mplb/mdkit/server";
+import { registerMdKitFastify } from "@mplb/mdkit/fastify";
 
 const app = Fastify();
 const store: MdKitBackendStore = createYourDocumentStore();
@@ -5370,7 +5370,7 @@ import { Textarea } from "@/components/ui/textarea";
 That means the workflow component can own polished app UI: toolbar, checkpoint
 history dialog, conflict dialog, tabs, buttons, and layout. The underlying state
 still comes from the mdkit hooks. The recommended transport for this path is
-the tRPC adapter from `@mp-lb/mdkit/trpc/client`.
+the tRPC adapter from `@mplb/mdkit/trpc/client`.
 
 ## Intended Shape
 
@@ -5383,11 +5383,11 @@ import {
   useMdKitCollaboration,
   useMdKitDocument,
   useMdKitDocumentVersions,
-} from "@mp-lb/mdkit";
+} from "@mplb/mdkit";
 import {
   createMdKitTrpcAdapter,
   createMdKitTrpcClient,
-} from "@mp-lb/mdkit/trpc/client";
+} from "@mplb/mdkit/trpc/client";
 import { MdKitConnectedWorkflow } from "@/components/mdkit/mdkit-connected-workflow";
 
 export function EditorScreen() {
@@ -5462,7 +5462,7 @@ If you do not use shadcn, use the base panels from the npm package:
 - `MdKitConflictPanel`
 
 They render plain semantic HTML with stable `mp-lb-mdkit-*` classes. Import
-`@mp-lb/mdkit/styles.css` for generic fallback styling, or
+`@mplb/mdkit/styles.css` for generic fallback styling, or
 replace the CSS entirely. See [Styling](./styling.md#component-styling).
 
 ## Status
@@ -5485,7 +5485,7 @@ import the stylesheet once. It gives the editor a reset-resistant markdown
 baseline and exposes CSS variables for theme changes.
 
 ```ts
-import "@mp-lb/mdkit/styles.css";
+import "@mplb/mdkit/styles.css";
 ```
 
 Without this stylesheet, the editor still works, but headings, lists,
@@ -5510,7 +5510,7 @@ Import the stylesheet after global reset styles when possible:
 
 ```ts
 import "./app.css";
-import "@mp-lb/mdkit/styles.css";
+import "@mplb/mdkit/styles.css";
 ```
 
 If your bundler or framework controls CSS order differently, make sure the
@@ -5522,8 +5522,8 @@ mdkit stylesheet is not overridden by a later broad reset such as
 The simplest setup is:
 
 ```tsx
-import { MdKitEditor } from "@mp-lb/mdkit";
-import "@mp-lb/mdkit/styles.css";
+import { MdKitEditor } from "@mplb/mdkit";
+import "@mplb/mdkit/styles.css";
 
 export function Editor({ markdown, setMarkdown }) {
   return <MdKitEditor value={markdown} onChange={setMarkdown} />;
@@ -5827,7 +5827,7 @@ import {
   MdKitEditor,
   createMdKitEditorThemeStyle,
   darkMdKitEditorTheme,
-} from "@mp-lb/mdkit";
+} from "@mplb/mdkit";
 
 const style = createMdKitEditorThemeStyle({
   ...darkMdKitEditorTheme,

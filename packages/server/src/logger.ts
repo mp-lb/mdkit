@@ -8,4 +8,4 @@ export {
   logger,
   type Logger,
   type LogMeta,
-} from "@mp-lb/fssstack-platform/logger/server";
+} from "@mplb/fssstack-platform/logger/server";

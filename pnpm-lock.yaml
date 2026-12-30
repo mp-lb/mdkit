@@ -24,13 +24,13 @@ importers:
       '@eslint/js':
         specifier: 9.39.4
         version: 9.39.4
-      '@mp-lb/arcnet':
+      '@mplb/arcnet':
         specifier: 0.7.54
         version: 0.7.54
-      '@mp-lb/fssstack-config':
+      '@mplb/fssstack-config':
         specifier: 0.3.1
         version: 0.3.1(@typescript-eslint/parser@8.59.1(eslint@9.39.4(jiti@2.6.1))(typescript@6.0.3))(eslint@9.39.4(jiti@2.6.1))(prettier@3.8.3)(typescript@6.0.3)
-      '@mp-lb/fssstack-testing':
+      '@mplb/fssstack-testing':
         specifier: 0.1.3
         version: 0.1.3(@testing-library/jest-dom@6.9.1)(vitest@4.1.5(@types/node@25.6.0)(jsdom@29.1.1(@noble/hashes@1.8.0))(msw@2.14.2(@types/node@25.6.0)(typescript@6.0.3))(vite@8.0.14(@types/node@25.6.0)(esbuild@0.28.0)(jiti@2.6.1)(tsx@4.20.6)(yaml@2.9.0)))
       '@testing-library/jest-dom':
@@ -117,7 +117,7 @@ importers:
 
   apps/docs:
     dependencies:
-      '@mp-lb/fumadocs-preset':
+      '@mplb/fumadocs-preset':
         specifier: ^0.3.0
         version: 0.3.1(fumadocs-core@16.8.12(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.4)(@types/mdast@4.0.4)(@types/react@19.2.15)(algoliasearch@5.52.0)(lucide-react@1.17.0(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react-router@7.16.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(zod@4.4.3))(fumadocs-ui@16.8.12(@tailwindcss/oxide@4.3.0)(@types/mdx@2.0.13)(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(fumadocs-core@16.8.12(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.4)(@types/mdast@4.0.4)(@types/react@19.2.15)(algoliasearch@5.52.0)(lucide-react@1.17.0(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react-router@7.16.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(zod@4.4.3))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tailwindcss@4.3.0))(react@19.2.6)(tailwind-merge@3.6.0)
       '@orama/orama':
@@ -199,7 +199,7 @@ importers:
       '@hugeicons/react':
         specifier: 1.1.6
         version: 1.1.6(react@19.2.0)
-      '@mp-lb/fssstack-platform':
+      '@mplb/fssstack-platform':
         specifier: 0.4.0
         version: 0.4.0(typescript@6.0.3)(zod@3.25.76)
       '@mp-lb/mdkit-trpc':
@@ -508,7 +508,7 @@ importers:
 
   packages/server:
     dependencies:
-      '@mp-lb/fssstack-platform':
+      '@mplb/fssstack-platform':
         specifier: 0.4.0
         version: 0.4.0(typescript@6.0.3)(zod@4.4.3)
       '@mp-lb/mdkit-core':
@@ -1531,23 +1531,23 @@ packages:
       '@cfworker/json-schema':
         optional: true
 
-  '@mp-lb/arcnet@0.7.54':
-    resolution: {integrity: sha512-wu619iTognr5BRteFJ+1Kvmc+JH8dXeX6Z5AvJJunXb652SDWQKy1n2cy/vU+vE0WjRH3vnfi3w9UtDacxfpxw==}
+  '@mplb/arcnet@0.7.54':
+    resolution: {integrity: sha512-8cHNlqTlk38ba/48xlzp9UF9AEVIZ/SZunXlh2dX7ZkF+FqnyhM/2ZVdtlTNio37GyP3Oduyx84JDtX6sxNU3A==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mp-lb/code-signing@0.1.1':
-    resolution: {integrity: sha512-kUgS+ABSu2AEDmm0YX6bZ892hPXA/r9UgIqZSwFcvIYoyI2TuXK2KP2cF6pFyebykBMq9A+J1WwkQXDwDwVjcw==}
+  '@mplb/code-signing@0.1.1':
+    resolution: {integrity: sha512-+vEylWpDPn4QvxgKHncnS/UemA/iTWglBCmOmh4j3dxGqNy2cs0AdMgqvxsKWg8eNWxg1R91SFxWdCDcpvlqVw==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mp-lb/forum-secrets@0.2.7':
-    resolution: {integrity: sha512-hXZmMa4jQuRGb03e8k1Z3BV04YUAlBA4Nt3G0MGIxjW3yiinRpqrm+X/voNOu15d+hVnZxf59ZH2QPrzB3F64A==}
+  '@mplb/forum-secrets@0.2.7':
+    resolution: {integrity: sha512-LH7lysWZKkLhKgYJ5ksyq+O5hDBeTfd98VPNAjTY491F3teTMxrv/HYsn1aLyBoKF9pSHzD7LcaG7t5Zbm2xhg==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@mp-lb/fssstack-config@0.3.1':
-    resolution: {integrity: sha512-JyBK9fVzSfdu8XyIIb33+o6jT9dnByJBP1juTrtirkkXJQU+DtZYfrXUHnU17NspK61NGw0V80VhIl0hVHBjPw==}
+  '@mplb/fssstack-config@0.3.1':
+    resolution: {integrity: sha512-ErZ9uHYfJ1G4W/LOnKa5f++2mNXfeBUnJmNyad0SJaliufj4aOSkp2ZKNVpmkeavLhJr44O2egPtWPSE4wfkfQ==}
     peerDependencies:
       eslint: '>=9'
       eslint-config-next: '>=15'
@@ -1557,13 +1557,13 @@ packages:
       eslint-config-next:
         optional: true
 
-  '@mp-lb/fssstack-platform@0.4.0':
-    resolution: {integrity: sha512-bKW13+OdKYAX82BDhEri3pXsntE++CZqI4mcuYO7v5ACJKFb7KUga1gQhDQIoprajI5W5zSQXN0hTiStSfDE1g==}
+  '@mplb/fssstack-platform@0.4.0':
+    resolution: {integrity: sha512-r0K4pXi6xxknxKHZNIFZDlh+Y4wLo/WhOZ5NAiVEDCPUvbCVraOdCtazU00yn4RTp8qHoNqW8C35IB1PqdQByw==}
     peerDependencies:
       zod: ^4
 
-  '@mp-lb/fssstack-testing@0.1.3':
-    resolution: {integrity: sha512-LS6sFsqK6hlSTGdkYysxbD25pNbFmd9gJJHQ/jr5GsD0qq8FyBIpTmCOcDOCwVsY06T8VeMNy+J/G8bZRV15Gg==}
+  '@mplb/fssstack-testing@0.1.3':
+    resolution: {integrity: sha512-3X+ISUo42g/hr7dnQQBDsX2BbF5+Cd7KC7znSsXk9hS7BMe3SlzvcrRx4jhg24m3jqEZv7jXzB/WBxyiwnwFQA==}
     peerDependencies:
       '@playwright/test': '>=1.48'
       '@testing-library/jest-dom': '>=6'
@@ -1582,8 +1582,8 @@ packages:
       vitest:
         optional: true
 
-  '@mp-lb/fumadocs-preset@0.3.1':
-    resolution: {integrity: sha512-YpG0+W/fMlC2AJXaHCkeQyZepYU9D8p9ApHeYQsKIaNbxWkjm7Hf6U5nbnCQ35//V09t85Kc9OWHu4dyazdGvA==}
+  '@mplb/fumadocs-preset@0.3.1':
+    resolution: {integrity: sha512-Tjsydbpcyz8/tMoqwHhPPb23KUEt1D0wj5hykReb/uiKKfbg2VpTynyC9nnMPVHSzD6qZsBg8/3GokF8oBxN2g==}
     peerDependencies:
       fumadocs-core: '>=16.8 <17'
       fumadocs-ui: '>=16.8 <17'
@@ -8287,23 +8287,23 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@mp-lb/arcnet@0.7.54':
+  '@mplb/arcnet@0.7.54':
     dependencies:
-      '@mp-lb/code-signing': 0.1.1
-      '@mp-lb/forum-secrets': 0.2.7
+      '@mp-lb/code-signing': '@mplb/code-signing@0.1.1'
+      '@mp-lb/forum-secrets': '@mplb/forum-secrets@0.2.7'
       commander: 14.0.3
       esbuild: 0.27.7
       yaml: 2.8.1
       zod: 4.4.1
 
-  '@mp-lb/code-signing@0.1.1':
+  '@mplb/code-signing@0.1.1':
     dependencies:
       commander: 14.0.3
       zod: 4.4.1
 
-  '@mp-lb/forum-secrets@0.2.7': {}
+  '@mplb/forum-secrets@0.2.7': {}
 
-  '@mp-lb/fssstack-config@0.3.1(@typescript-eslint/parser@8.59.1(eslint@9.39.4(jiti@2.6.1))(typescript@6.0.3))(eslint@9.39.4(jiti@2.6.1))(prettier@3.8.3)(typescript@6.0.3)':
+  '@mplb/fssstack-config@0.3.1(@typescript-eslint/parser@8.59.1(eslint@9.39.4(jiti@2.6.1))(typescript@6.0.3))(eslint@9.39.4(jiti@2.6.1))(prettier@3.8.3)(typescript@6.0.3)':
     dependencies:
       '@eslint/js': 9.39.4
       eslint: 9.39.4(jiti@2.6.1)
@@ -8323,7 +8323,7 @@ snapshots:
       - eslint-import-resolver-webpack
       - supports-color
 
-  '@mp-lb/fssstack-platform@0.4.0(typescript@6.0.3)(zod@3.25.76)':
+  '@mplb/fssstack-platform@0.4.0(typescript@6.0.3)(zod@3.25.76)':
     dependencies:
       '@trpc/server': 11.7.1(typescript@6.0.3)
       pino: 10.3.0
@@ -8333,7 +8333,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@mp-lb/fssstack-platform@0.4.0(typescript@6.0.3)(zod@4.4.3)':
+  '@mplb/fssstack-platform@0.4.0(typescript@6.0.3)(zod@4.4.3)':
     dependencies:
       '@trpc/server': 11.7.1(typescript@6.0.3)
       pino: 10.3.0
@@ -8343,12 +8343,12 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@mp-lb/fssstack-testing@0.1.3(@testing-library/jest-dom@6.9.1)(vitest@4.1.5(@types/node@25.6.0)(jsdom@29.1.1(@noble/hashes@1.8.0))(msw@2.14.2(@types/node@25.6.0)(typescript@6.0.3))(vite@8.0.14(@types/node@25.6.0)(esbuild@0.28.0)(jiti@2.6.1)(tsx@4.20.6)(yaml@2.9.0)))':
+  '@mplb/fssstack-testing@0.1.3(@testing-library/jest-dom@6.9.1)(vitest@4.1.5(@types/node@25.6.0)(jsdom@29.1.1(@noble/hashes@1.8.0))(msw@2.14.2(@types/node@25.6.0)(typescript@6.0.3))(vite@8.0.14(@types/node@25.6.0)(esbuild@0.28.0)(jiti@2.6.1)(tsx@4.20.6)(yaml@2.9.0)))':
     optionalDependencies:
       '@testing-library/jest-dom': 6.9.1
       vitest: 4.1.5(@types/node@25.6.0)(jsdom@29.1.1(@noble/hashes@1.8.0))(msw@2.14.2(@types/node@25.6.0)(typescript@6.0.3))(vite@8.0.14(@types/node@25.6.0)(esbuild@0.28.0)(jiti@2.6.1)(tsx@4.20.6)(yaml@2.9.0))
 
-  '@mp-lb/fumadocs-preset@0.3.1(fumadocs-core@16.8.12(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.4)(@types/mdast@4.0.4)(@types/react@19.2.15)(algoliasearch@5.52.0)(lucide-react@1.17.0(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react-router@7.16.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(zod@4.4.3))(fumadocs-ui@16.8.12(@tailwindcss/oxide@4.3.0)(@types/mdx@2.0.13)(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(fumadocs-core@16.8.12(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.4)(@types/mdast@4.0.4)(@types/react@19.2.15)(algoliasearch@5.52.0)(lucide-react@1.17.0(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react-router@7.16.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(zod@4.4.3))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tailwindcss@4.3.0))(react@19.2.6)(tailwind-merge@3.6.0)':
+  '@mplb/fumadocs-preset@0.3.1(fumadocs-core@16.8.12(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.4)(@types/mdast@4.0.4)(@types/react@19.2.15)(algoliasearch@5.52.0)(lucide-react@1.17.0(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react-router@7.16.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(zod@4.4.3))(fumadocs-ui@16.8.12(@tailwindcss/oxide@4.3.0)(@types/mdx@2.0.13)(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(fumadocs-core@16.8.12(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.4)(@types/mdast@4.0.4)(@types/react@19.2.15)(algoliasearch@5.52.0)(lucide-react@1.17.0(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react-router@7.16.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(zod@4.4.3))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tailwindcss@4.3.0))(react@19.2.6)(tailwind-merge@3.6.0)':
     dependencies:
       fumadocs-core: 16.8.12(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.4)(@types/mdast@4.0.4)(@types/react@19.2.15)(algoliasearch@5.52.0)(lucide-react@1.17.0(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react-router@7.16.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(zod@4.4.3)
       fumadocs-ui: 16.8.12(@tailwindcss/oxide@4.3.0)(@types/mdx@2.0.13)(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(fumadocs-core@16.8.12(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.4)(@types/mdast@4.0.4)(@types/react@19.2.15)(algoliasearch@5.52.0)(lucide-react@1.17.0(react@19.2.6))(react-dom@19.2.6(react@19.2.6))(react-router@7.16.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(zod@4.4.3))(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(tailwindcss@4.3.0)

@@ -119,7 +119,7 @@ When done:
 ```bash
 cd /path/to/consumer-app
 pnpm unlink @mp-lb/mdkit
-pnpm add @mp-lb/mdkit
+pnpm add @mplb/mdkit
 
 cd /Users/felixsebastian/Code/mdkit/packages/mdkit
 pnpm unlink --global

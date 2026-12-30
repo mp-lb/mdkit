@@ -64,7 +64,7 @@ Use npm for the engine. Use a shadcn registry for the shadcn-first frontend laye
 That means:
 
 ```text
-@mp-lb/mdkit
+@mplb/mdkit
   core runtime, React hooks, editor components, adapter contracts
 
 shadcn registry item

@@ -31,12 +31,12 @@ import websocket from "@fastify/websocket";
 import { Database } from "@hocuspocus/extension-database";
 import { Server } from "@hocuspocus/server";
 import Fastify from "fastify";
-import { CheckpointPolicy } from "@mp-lb/mdkit/core";
+import { CheckpointPolicy } from "@mplb/mdkit/core";
 import {
   createMdKitBackend,
   type MdKitBackendStore,
-} from "@mp-lb/mdkit/server";
-import { registerMdKitFastify } from "@mp-lb/mdkit/fastify";
+} from "@mplb/mdkit/server";
+import { registerMdKitFastify } from "@mplb/mdkit/fastify";
 
 const app = Fastify();
 const store: MdKitBackendStore = createYourDocumentStore();
